@@ -13,6 +13,7 @@ WHAT IT DOES NOT DO. It does not cut the file. It prints an EDL, the total it wo
 runtime you would land on, and you apply it in whatever editor you use. Nothing here touches media.
 """
 import json, os, re, sys
+from pathlib import Path
 
 FILLER_ONLY = re.compile(r"^[\s,.-]*((um+|uh+|er+|ah+|so|okay|ok|right|yeah|like|anyway|basically|"
                          r"actually|you know|i mean|let me see|hold on)[\s,.-]*)+$", re.I)
@@ -23,10 +24,11 @@ def parse_ts(s):
     return int(p[0]) * 3600 + int(p[1]) * 60 + float(p[2]) if len(p) == 3 else int(p[0]) * 60 + float(p[1])
 
 def load(path):
-    raw = open(path, encoding="utf-8", errors="replace").read()
-    if path.endswith(".json"):
+    path = Path(path)
+    raw = path.read_text(encoding="utf-8-sig", errors="replace")
+    if path.suffix.lower() == ".json":
         d = json.loads(raw)
-        segs = d.get("segments", d if isinstance(d, list) else [])
+        segs = d if isinstance(d, list) else d.get("segments", [])
         return [(float(s["start"]), float(s["end"]), (s.get("text") or "").strip()) for s in segs]
     cues, cur = [], None
     for line in raw.splitlines():

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "youtube-agent",
+  "version": "1.0.0",
+  "description": "Draft YouTube content and analyze transcripts, retention, and public channel performance.",
+  "author": {
+    "name": "Jake Schincariol",
+    "url": "https://github.com/Jakeschincariol"
+  },
+  "repository": "https://github.com/idowhatigattado/youtube-agent-skill",
+  "license": "MIT",
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "YouTube Agent",
+        "shortDescription": "Plan, script, package, and review YouTube videos",
+        "defaultPrompt": [
+          "Draft five hooks and a spoken script for my YouTube video.",
+          "Find Shorts candidates from my timestamped transcript.",
+          "Analyze my YouTube audience-retention export."
+        ]
+      }
+    }
+  }
+}
