@@ -1,0 +1,10 @@
+# Direct Google connection in Codex on Windows
+
+Use the local YouTube Data and Analytics APIs when the user wants access to their own channel. This connection is scoped to read-only channel data and non-monetary analytics. Use the Windows interpreter at `%LOCALAPPDATA%\YouTubeAgent\venv\Scripts\python.exe` if it exists. Otherwise use the [setup steps in the repository](https://github.com/idowhatigattado/youtube-agent-skill#connect-your-own-channel-in-codex-on-windows).
+
+1. Run `scripts/channel_access.py status` with that interpreter. Check the verified channel against the user's requested channel before fetching private data.
+2. To connect, use `scripts/channel_access.py connect --client PATH --handle @HANDLE` only when the user asks to sign in. Pass the path to the locally downloaded Google Desktop OAuth JSON as a separate argument. The user selects their channel and reviews the permissions in Google's browser prompt. The helper verifies ownership and stores the grant in Windows Credential Manager.
+3. For an audit, use `scripts/channel_access.py audit-data --days 28 --limit 10`. Add `--public-only` if the user wants the public channel reviewed. The result contains recent uploads and period-specific channel and video metrics. Distinguish lifetime views from period views. Treat missing analytics rows as unavailable and carry any API error into the evidence notes.
+4. For retention, use `scripts/channel_access.py retention --video VIDEO_ID --days 90`. The output includes percent positions, watch ratios expressed as percentages, and the video's ISO 8601 duration. For the [retention workflow](retention.md), write the points to a scratch CSV and pass `--axis percent` with the video duration converted to seconds when available.
+
+Use public YouTube listings or user-supplied exports when a local Google connection is unavailable. Never read OAuth credentials or tokens into the conversation. To remove the saved Windows entry, use `scripts/channel_access.py forget` only when asked. To revoke the Google grant, the user can use [Google Account connections](https://myaccount.google.com/connections).
